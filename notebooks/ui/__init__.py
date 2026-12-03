@@ -144,7 +144,7 @@ class SearchFilterSpec:
                 SELECT
                     paragraph.para_id
                 from 'data/paragraph.parquet'
-                inner join 'data/session.parquet' using (session_id)
+                inner join 'data/sitting.parquet' using (sitting_id)
                 inner join 'data/debate_title.parquet' using (debate_id)
                 {}
                 where {}
@@ -157,7 +157,7 @@ class SearchFilterSpec:
             params.append(self.parties)
 
         if self.houses and "All" not in self.houses:
-            clauses.append("session.chamber in ?")
+            clauses.append("sitting.chamber in ?")
             params.append(self.houses)
 
         if needs_speaker:
@@ -166,7 +166,7 @@ class SearchFilterSpec:
             )
 
         clauses.append(
-            "session.date between make_date(?, 1, 1) and make_date(?, 12, 31)"
+            "sitting.date between make_date(?, 1, 1) and make_date(?, 12, 31)"
         )
         params.extend((self.start_year, self.end_year))
 
@@ -432,7 +432,7 @@ class UI:
         house_options.extend(
             row[0]
             for row in self.conn.execute(
-                "SELECT distinct chamber from 'data/session.parquet'"
+                "SELECT distinct chamber from 'data/sitting.parquet'"
             ).fetchall()
         )
         self.houses = widgets.SelectMultiple(
@@ -644,9 +644,9 @@ class UI:
         return self.conn.execute(
             """
             SELECT
-                session.url,
-                session.chamber,
-                session.date,
+                sitting.url,
+                sitting.chamber,
+                sitting.date,
                 debate_title.title,
                 speaker_detail.given_name,
                 speaker_detail.family_name,
@@ -655,11 +655,11 @@ class UI:
             from 'data/paragraph.parquet'
             inner join matching using(para_id)
             inner join 'data/debate_title.parquet' using(debate_id)
-            inner join 'data/session.parquet' on
-                paragraph.session_id = session.session_id
+            inner join 'data/sitting.parquet' on
+                paragraph.sitting_id = sitting.sitting_id
             -- left join because the speaker_id can be null or not mapped to anything.
             left outer join 'data/speaker_detail.parquet' using(speaker_detail_id)
-            order by session.date desc, session.chamber, para_id
+            order by sitting.date desc, sitting.chamber, para_id
             limit ?
             offset ?
             """,
@@ -719,7 +719,7 @@ class UI:
                     """
                     SELECT
                         count(*),
-                        count(distinct (session_id, procedural_unit_number))
+                        count(distinct (sitting_id, procedural_unit_number))
                     from matching
                     inner join 'data/paragraph.parquet' using(para_id)
                     """
@@ -765,14 +765,14 @@ class UI:
                     """
                     WITH matching_units as (
                         SELECT distinct
-                            session_id,
+                            sitting_id,
                             paragraph.procedural_unit_number
                         from 'data/paragraph.parquet'
                         inner join matching using(para_id)
                     )
                     select count(*)
                     from 'data/paragraph.parquet'
-                    inner join matching_units using(session_id, procedural_unit_number)
+                    inner join matching_units using(sitting_id, procedural_unit_number)
                     """
                 ).fetchall()[0][0]
 
@@ -786,15 +786,15 @@ class UI:
                     """
                     WITH matching_units as (
                         SELECT distinct
-                            session_id,
+                            sitting_id,
                             paragraph.procedural_unit_number
                         from 'data/paragraph.parquet'
                         inner join matching using(para_id)
                     )
                     SELECT
-                        session.chamber,
-                        session.date,
-                        session.url,
+                        sitting.chamber,
+                        sitting.date,
+                        sitting.url,
                         debate_title.title,
                         paragraph.procedural_unit_type,
                         paragraph.procedural_unit_number,
@@ -803,13 +803,13 @@ class UI:
                         speaker_detail.party,
                         paragraph.text
                     from 'data/paragraph.parquet'
-                    inner join matching_units using(session_id, procedural_unit_number)
+                    inner join matching_units using(sitting_id, procedural_unit_number)
                     inner join 'data/debate_title.parquet' using(debate_id)
-                    inner join 'data/session.parquet' on
-                        paragraph.session_id = session.session_id
+                    inner join 'data/sitting.parquet' on
+                        paragraph.sitting_id = sitting.sitting_id
                     -- left join because the speaker_id can be null or not mapped to anything.
                     left outer join 'data/speaker_detail.parquet' using(speaker_detail_id)
-                    order by session.date, session.chamber, para_id
+                    order by sitting.date, sitting.chamber, para_id
                     """
                 )
 

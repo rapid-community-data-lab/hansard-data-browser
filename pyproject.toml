@@ -20,7 +20,7 @@ dependencies = [
   "tinyhtml",
   "openpyxl"
 ]
-version="0.0.1.dev1"
+version="0.0.2"
 
 [project.urls]
 Repository = "https://github.com/rapid-community-data-lab/hansard-data-browser"

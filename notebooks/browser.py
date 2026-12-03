@@ -31,7 +31,7 @@
 #
 # ## Dataset Availability
 #
-# The underlying dataset is [archived on Zenodo](https://doi.org/10.5281/zenodo.22868754) and the software that compiles this dataset is [opensource and archived](https://doi.org/10.5281/zenodo.18946434). All of the underlying transcripts are released under the [CC-BY-ND-NC licence by the Australian Federal Parliament](https://www.aph.gov.au/Help/Disclaimer_Privacy_Copyright#c).
+# The underlying dataset is [archived on Zenodo](https://doi.org/10.5281/zenodo.24768268) and the software that compiles this dataset is [opensource and archived](https://doi.org/10.5281/zenodo.18946434). All of the underlying transcripts are released under the [CC-BY-ND-NC licence by the Australian Federal Parliament](https://www.aph.gov.au/Help/Disclaimer_Privacy_Copyright#c).
 #
 # ## Acknowledgment and Citation
 #
@@ -43,7 +43,7 @@
 #
 # A suggested citation for the underlying dataset is:
 #
-# > Hames, S., & Alpert, E. (2026). Proceedings of Australian Federal Parliament: An Analytical Database. https://doi.org/10.5281/zenodo.22868754
+# > Hames, S., & Alpert, E. (2026). Proceedings of Australian Federal Parliament: An Analytical Database. https://doi.org/10.5281/zenodo.24768268
 #
 
 # %%
